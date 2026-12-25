@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "miaoshou-erp": {
+      "type": "streamableHttp",
+      "url": "https://j.erp.91miaoshou.com/mcp",
+      "headers": {
+        "X-MCP-Key": "把妙手MCP管理页面的密钥粘贴到这里"
+      },
+      "disabled": false
+    }
+  }
+}
