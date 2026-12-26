@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖音「微言FDE」视频拆解 · AI 制作复刻方案</title>
+<style>
+  :root {
+    --ink:#1b1b1f; --sub:#5d5d66; --line:#e6e3dc; --paper:#faf8f4; --card:#ffffff;
+    --accent:#e8a300; --accent-soft:#fff3d1; --red:#c8442a; --green:#2f7d5b; --blue:#2a5db0;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.75; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:48px 28px 80px; }
+  header.hero { border-bottom:3px solid var(--ink); padding-bottom:28px; margin-bottom:36px; }
+  .kicker { font-size:12px; letter-spacing:.18em; color:var(--accent); font-weight:700; }
+  h1 { font-size:34px; line-height:1.3; margin:10px 0 8px; letter-spacing:-.01em; }
+  .lede { color:var(--sub); font-size:15px; margin:0; }
+  .meta { color:#8a8a93; font-size:12.5px; margin-top:14px; }
+  h2 { font-size:22px; margin:56px 0 6px; padding-top:8px; border-top:1px solid var(--line); }
+  h2 .no { color:var(--accent); font-family:ui-monospace,Menlo,monospace; font-size:15px; margin-right:10px; vertical-align:3px; }
+  h3 { font-size:16.5px; margin:26px 0 6px; }
+  p { margin:8px 0; }
+  .sub { color:var(--sub); font-size:13.5px; }
+  .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; }
+  .card .v { font-size:27px; font-weight:800; letter-spacing:-.02em; }
+  .card .k { font-size:12.5px; color:var(--sub); margin-top:2px; }
+  .card .n { font-size:11.5px; color:#9a9aa2; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:14px 0; font-size:13.5px; }
+  th { background:#f3efe7; text-align:left; padding:9px 10px; font-size:12.5px; color:#4a4a52; white-space:nowrap; }
+  td { padding:9px 10px; border-top:1px solid var(--line); vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.mono { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; white-space:nowrap; color:#444; }
+  .tag { display:inline-block; background:var(--accent-soft); color:#7a5600; font-size:11.5px; padding:1px 8px; border-radius:20px; margin:0 4px 4px 0; }
+  figure { margin:18px 0; }
+  figure img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  figcaption { font-size:12.5px; color:var(--sub); margin-top:6px; }
+  .callout { background:var(--card); border-left:4px solid var(--accent); padding:14px 18px; border-radius:0 10px 10px 0; margin:16px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .callout b { color:#7a5600; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .box h4 { margin:0 0 6px; font-size:14px; }
+  .box ul { margin:4px 0 0; padding-left:18px; }
+  .box li { margin:3px 0; font-size:13.5px; }
+  pre { background:#1f1f24; color:#e9e7e2; border-radius:10px; padding:14px 16px; font-size:12.5px; line-height:1.65; overflow:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; margin:10px 0; }
+  pre .c { color:#8f8f99; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin:14px 0; }
+  .step { flex:1 1 140px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; position:relative; }
+  .step .s { font-size:11px; color:var(--accent); font-weight:700; letter-spacing:.06em; }
+  .step .t { font-size:13.5px; font-weight:700; margin:1px 0 2px; }
+  .step .d { font-size:12px; color:var(--sub); line-height:1.5; }
+  .pill { display:inline-block; font-size:12px; border:1px solid var(--line); background:#fff; border-radius:20px; padding:2px 10px; margin:3px 4px 3px 0; color:#444; }
+  .good { color:var(--green); font-weight:700; } .bad { color:var(--red); font-weight:700; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:720px) { .cards{grid-template-columns:repeat(2,1fr)} .grid2,.two-col{grid-template-columns:1fr} h1{font-size:26px} }
+  .foot { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:#8a8a93; }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">DOUYIN CREATOR TEARDOWN · AI VIDEO PLAYBOOK</div>
+  <h1>抖音「微言FDE」视频拆解<br>与 AI 制作复刻方案</h1>
+  <p class="lede">抓取 39 条作品数据 + 6 条代表作逐帧拆解：他在拍什么、为什么这些能爆、以及怎么用 AI 稳定量产同款。</p>
+  <div class="meta">数据抓取时间：2026-12-26 · 账号：微言FDE（抖音号 68639021126，IP 浙江）· 分析样本：39 条可见作品（2026-09-19 至 2026-12-18）</div>
+</header>
+
+<h2><span class="no">01</span>账号快照：一个 B2B 获客型“AI 落地顾问”</h2>
+<div class="cards">
+  <div class="card"><div class="v">455</div><div class="k">粉丝</div><div class="n">赞藏远高于粉丝，典型干货号</div></div>
+  <div class="card"><div class="v">43</div><div class="k">作品数（可见 39）</div><div class="n">90 天内更新，约 3 条/周</div></div>
+  <div class="card"><div class="v">1,697</div><div class="k">获赞</div><div class="n">中位数仅 16，头部效应明显</div></div>
+  <div class="card"><div class="v">0.62</div><div class="k">收藏 / 点赞比</div><div class="n">1041 藏 / 1680 赞，工具属性强</div></div>
+</div>
+<p class="sub">简介：“服务40+年销过亿企业AI改造 / 帮助20+出海电商企业AI增长 / 咨询&amp;合作 / fde公司创始人”，并关联小号 @微子的AI增长。目标受众非常明确：<b>电商/出海/内容团队的老板与操盘手</b>，内容是获客钩子，变现靠咨询与项目。</p>
+
+<div class="callout"><b>先纠正一个预期：</b>这个号不是“AI 生成画面”的账号。它是<b>真人自拍口播 + 干货</b>，AI 只出现在三个地方——讲的内容是 AI、画面里偶尔插入 AI 工具/文档/流程图截图、以及（推测）用 AI 做字幕和封面。所以“用 AI 制作同款视频”，重点不是生成炫酷画面，而是<b>用 AI 把选题、写稿、字幕、包装、图表这几步提效</b>。</div>
+
+<h2><span class="no">02</span>内容定位：只讲一件事——企业怎么把 AI 接进工作流</h2>
+<div class="two-col">
+<div class="box">
+<h4>四个反复出现的选题簇</h4>
+<ul>
+  <li><b>企业 AI 落地/改造</b>：团队不配合、老员工不交经验、人效差、老板决心（14+ 条）</li>
+  <li><b>AI 工作流 / Skill 复用</b>：100 个 AI 工作流怎么管、Skill 没连起来、团队中台（26 条带 #AI工作流）</li>
+  <li><b>AI 视频/剪辑批量生产</b>：日产 100 条、日产 1 万条、批量剪辑、实拍和 AI 怎么接（11 条带 #AI剪辑）</li>
+  <li><b>AI 测品 / 新品验证</b>：没开品先测需求、开品怕压货（互动最高的一簇）</li>
+</ul>
+</div>
+<div class="box">
+<h4>标题与标签的固定套路</h4>
+<ul>
+  <li>39 条里 <b>34 条含“AI”</b>，<b>23 条是问句</b>，<b>13 条带数字</b>，<b>9 条提“客户/老板”</b></li>
+  <li>标题三件套：<b>反常识 / 具体数字 / 客户案例</b>，如“客户宁愿把100万投给AI，图什么？”“客户同做3个亿，人效为什么差这么多？”</li>
+  <li>每条固定 <b>5 个话题标签</b>，核心是 #AI工作流(26) #企业AI落地(14) #企业AI改造(14) #AI剪辑(11) #AI编导(9)</li>
+  <li>简介第一行 = 封面标题的复述 + 2~3 句正文摘要 + 5 个标签，总长 100~200 字</li>
+</ul>
+</div>
+</div>
+
+<h2><span class="no">03</span>视频形式拆解：低成本、高信息密度的“边走边聊”</h2>
+<div class="grid2">
+  <div class="box">
+    <h4>硬指标</h4>
+    <ul>
+      <li>竖屏 9:16（源 720×1280，网页版 576×1024），30fps</li>
+      <li>时长 <b>30–163 秒，中位数 89 秒</b>；爆款普遍 95 秒以上</li>
+      <li>实拍场景随意：<b>夜晚街头走路、白天小区/马路、家里沙发、机场候机</b></li>
+      <li>手持前置自拍，一镜到底 + 跳剪（同场景切掉停顿），几乎无转场特效</li>
+      <li>每 8–15 秒切一次，画面靠“换场景/换机位/叠图”维持变化</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h4>包装元素（可被 AI 批量替代的部分）</h4>
+    <ul>
+      <li><b>字幕</b>：底部三分之一，白色粗体带描边，或白底圆角条；口语逐句出，偶尔关键词变黄</li>
+      <li><b>顶部大标题</b>：首帧即封面，两行粗黑体，白字 + 黄字关键词（如“剪辑交给AI / 标准先定好”）</li>
+      <li><b>信息图叠层</b>：顶部出现流程 chips（“AI执行 → 人工验收 → 竞品对标”）、小流程图、文档/后台截图、屏幕录制画中画</li>
+      <li><b>封面</b>：39 张全是“真人近景 + 顶部两行大字”，标题 ≤ 12 字，情绪词/疑问词开头</li>
+    </ul>
+  </div>
+</div>
+
+<h3>封面墙：39 条作品一览（按时间倒序，标注日期与点赞）</h3>
+<figure>
+  <img src="assets/covers_all.jpg" alt="39 条作品封面拼图">
+  <figcaption>封面高度统一：真人正脸/半侧脸近景 + 顶部黄白两行大字。第一行往往是冲突/疑问，第二行给答案或数字。</figcaption>
+</figure>
+
+<h3>逐帧看结构：4 条代表作的内部节奏</h3>
+<figure>
+  <img src="assets/frames_2026-09-30.jpg" alt="2026-09-30 逐帧">
+  <figcaption><b>2026-09-30 · 302 赞 / 251 藏（最高赞）</b>《AI工作流搭建，我更在意这次测了多少品》109s。夜景街头边走边聊，一镜到底；白底圆角字幕条在底部；顶部黄白关键词（“AI测品 / 不等开品再测”）；约 30s 处右上角叠了一个小流程图。全程无 B-roll。</figcaption>
+</figure>
+<figure>
+  <img src="assets/frames_2026-10-12.jpg" alt="2026-10-12 逐帧">
+  <figcaption><b>2026-10-12 · 94 赞 / 42 藏</b>《月薪一万以下的运营80%AI能干》33s 短视频。白天小区走路自拍；顶部叠了 4 组流程 chips（竞品打标→发布数量→视频类型 / AI执行→人工验收→竞品对标），这是“AI 感”最强的一条，也是最短的一条。</figcaption>
+</figure>
+<figure>
+  <img src="assets/frames_2026-12-06.jpg" alt="2026-12-06 逐帧">
+  <figcaption><b>2026-12-06 · 152 赞 / 102 藏（第 3 高）</b>《AI视频工作流：实拍和AI怎么接？》163s（最长）。室内固定机位，手势多；约 30s 插了一张后台/文档截图画中画；这条字幕在画面上方居中。</figcaption>
+</figure>
+<figure>
+  <img src="assets/frames_2026-12-15.jpg" alt="2026-12-15 逐帧">
+  <figcaption><b>2026-12-15 · 37 赞 / 18 藏</b>《剪辑自动化前，先把什么标准定下来？》53s。机场/大厅边走边拍，底部白字字幕；约 14s 处插了一张清单文档截图。近期数据回暖，说明“实拍 + 真实工具截图”的路线在持续被验证。</figcaption>
+</figure>
+
+<h2><span class="no">04</span>数据规律：什么在起作用</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>作品</th><th>时长</th><th class="num">赞</th><th class="num">藏</th><th class="num">转</th><th class="num">评</th></tr></thead>
+  <tbody>
+  <tr><td class="mono">2026-09-30</td><td>AI工作流搭建，我更在意这次测了多少品 做 AI工作流搭建，我更在意“这次测试帮你排除了哪个方向”，而不只是“今天多出了多少条”。内容产量增加，要能服务后面的开品判断。</td><td class="num">109s</td>
+<td class="num"><b>302</b></td><td class="num">251</td><td class="num">54</td><td class="num">6</td></tr><tr><td class="mono">2026-10-10</td><td>开品怕压货？AI先测需求，再做产品 做新品，别等开模生产完才问有没有人要。用AI工作流先做视频和图文，测评论、咨询和需求；有反馈再深入验证、推进开品。注意，热闹不等于订单。你最想先测哪个新品？</td><td class="num">140s</td>
+<td class="num"><b>218</b></td><td class="num">151</td><td class="num">54</td><td class="num">3</td></tr><tr><td class="mono">2026-12-06</td><td>AI视频工作流：实拍和AI怎么接？ 做品牌短视频，AI素材和实拍素材怎么接起来？这条拆解我们合作项目里的AI视频工作流：AI素材按片段制作后串联；实拍先挑有效片段，再分类、组合。工具之外，老板的决心、执行力和方法论，也影响团队能不能推进。</td><td class="num">163s</td>
+<td class="num"><b>152</b></td><td class="num">102</td><td class="num">40</td><td class="num">5</td></tr><tr><td class="mono">2026-12-11</td><td>AI测品，产品还没做怎么测需求？ 新品还没开，怎么知道用户想不想要？做AI测品，可以先把产品概念做成视频或图文，看看大家会不会追问、关心什么。没动静就先放一放，有具体反馈再多测几轮，决定要不要开品或改功能。团队也可以把这一轮迭代变成下一条内容。</td><td class="num">119s</td>
+<td class="num"><b>118</b></td><td class="num">83</td><td class="num">35</td><td class="num">13</td></tr><tr><td class="mono">2026-10-18</td><td>头部工厂素材全链路打法 工厂天天要新素材，一个生成师配一个剪辑，产量容易卡住。这条假发工厂案例，把AI KOC脚本、爆款开头和CTA转化分别做成工作流，一个人管理多条。做AI视频工作流搭建，先按视频类型拆任务，再让团队接着跑。</td><td class="num">95s</td>
+<td class="num"><b>117</b></td><td class="num">69</td><td class="num">18</td><td class="num">3</td></tr><tr><td class="mono">2026-10-12</td><td>月薪一万一下的运营80%AI能干 运营每天扒竞品、拆视频，剪辑还在逐条赶工？企业AI落地，可以先接走这些重复动作把竞品打法、发布数量、视频类型拆清，再让剪辑工作流批量跑。人把精力放在验收：成品效果过不过关，跟竞品相比差在哪。别只看生成了多少条。</td><td class="num">33s</td>
+<td class="num"><b>94</b></td><td class="num">42</td><td class="num">14</td><td class="num">3</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="sub">TOP6 的共同点：<b>都是“客户案例 + 具体数字 + 可抄的工作流拆解”</b>，其中 3 条围绕“AI 测品/开品”，2 条围绕“AI 视频/剪辑工作流”。收藏数接近点赞数的一半甚至更高（251/302、151/218、102/152），是典型的“存下来以后用”的工具型内容。</p>
+
+<div class="grid2">
+  <div>
+    <h3>时长与点赞（按区间）</h3>
+    <table>
+      <thead><tr><th>时长区间</th><th class="num">条数</th><th class="num">平均赞</th><th class="num">中位赞</th></tr></thead>
+      <tbody><tr><td><45 秒</td><td class='num'>3</td><td class='num'>51</td><td class='num'>48</td></tr><tr><td>45–70 秒</td><td class='num'>6</td><td class='num'>25</td><td class='num'>24</td></tr><tr><td>70–95 秒</td><td class='num'>15</td><td class='num'>23</td><td class='num'>10</td></tr><tr><td>95–130 秒</td><td class='num'>13</td><td class='num'>51</td><td class='num'>15</td></tr><tr><td>130 秒以上</td><td class='num'>2</td><td class='num'>185</td><td class='num'>185</td></tr></tbody>
+    </table>
+    <p class="sub">中位时长 89 秒；两条 130 秒以上的长视频平均 185 赞。这个号证明：<b>口播干货不怕长，怕的是没有信息增量</b>。30–45 秒的短条（如“月薪一万以下运营80%AI能干”）也能跑，适合做观点金句。</p>
+  </div>
+  <div>
+    <h3>更新节奏与互动</h3>
+    <ul>
+      <li><b>90 天 39 条</b>，平均 2.4 天一条；21 次间隔 ≤1 天（连更/日更），仅 1 次断更 ≥7 天</li>
+      <li>月度均赞：9 月 48 → 10 月 56 → 11 月 18 → 12 月 37（11 月明显低谷，12 月靠“测品 + 实拍/AI 工作流”回升）</li>
+      <li>评论中位仅 1 条，但 TOP 作品的评论是<b>质疑型</b>：“准确率怎么样？”“这跟 AI 没关系，是思路问题”“有启发”——说明受众是懂行的老板，会挑刺，<b>内容必须经得起追问</b></li>
+      <li>平均每条仅 43 赞：这是小体量精准号，<b>不要用播放量/粉丝数衡量它</b>，它的目标是私域咨询（简介留了联系方式）</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout"><b>一句话总结爆款公式：</b>「一个客户/老板的真实困境（数字越大越好） + 一个反常识判断（“不是 XX，而是 YY”） + 三步可抄的流程拆解 + 一句把问题抛回给观众的结尾」。画面不需要精致，<b>信息密度和“可抄性”才是收藏的理由</b>。</div>
+
+<h2><span class="no">05</span>用 AI 复刻：六步量产流水线</h2>
+<div class="flow">
+  <div class="step"><div class="s">STEP 1</div><div class="t">选题</div><div class="d">AI 整理客户提问、评论区、竞品爆款，产出 20 条/周的选题池</div></div>
+  <div class="step"><div class="s">STEP 2</div><div class="t">口播稿</div><div class="d">按“钩子-案例-拆解-观点-提问”模板生成 250–450 字口语稿</div></div>
+  <div class="step"><div class="s">STEP 3</div><div class="t">画面</div><div class="d">真人自拍 / 数字人口播 / AI B-roll 三选一或混用</div></div>
+  <div class="step"><div class="s">STEP 4</div><div class="t">剪辑包装</div><div class="d">自动字幕 + 关键词高亮 + 顶部标题 + 流程图/截图叠层</div></div>
+  <div class="step"><div class="s">STEP 5</div><div class="t">封面</div><div class="d">首帧截取 + 两行大字模板，标题 ≤12 字</div></div>
+  <div class="step"><div class="s">STEP 6</div><div class="t">发布复盘</div><div class="d">5 个固定标签，每周看收藏率/完播/私信</div></div>
+</div>
+
+<h3>5.1 三条画面路线，先选一条</h3>
+<div class="scroll">
+<table>
+  <thead><tr><th>方案</th><th>怎么做</th><th>优点</th><th>风险 / 适用</th></tr></thead>
+  <tbody>
+    <tr><td><b>A. 真人自拍 + AI 辅助</b><br><span class="tag">推荐</span></td><td>手机竖屏，走路/工位/家里随手拍；AI 只负责写稿、字幕、封面、流程图、截图叠层</td><td>信任感最强，成本最低，和原号完全同款</td><td>需要本人出镜；适合想做个人 IP / 获客的老板、顾问</td></tr>
+    <tr><td><b>B. 数字人 / 对口型</b></td><td>腾讯智影、闪剪、HeyGen、即梦对口型；真人录 1–2 分钟授权视频做形象，之后输入文案自动生成口播</td><td>不出镜也能日更，批量产能高</td><td>需标注 AI 生成；微表情和停顿略假，<b>干货号建议真人录音 + 数字人只换画面</b></td></tr>
+    <tr><td><b>C. 纯 AI 画面 + 配音</b></td><td>即梦 / 可灵 / 海螺生成 B-roll 或场景图，AI 配音（豆包/魔音工坊）</td><td>完全不出镜，适合案例演示、数据动画</td><td>口播干货全用 AI 画面会“AI 味”重、信任弱；建议只做<b>穿插的 3–5 秒空镜/示意</b></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>5.2 选题：让 AI 帮你“找问题”而不是“编话题”</h3>
+<pre><span class="c"># 选题 Prompt（喂给豆包 / DeepSeek / Kimi）</span>
+你是企业 AI 落地顾问，受众是年销千万到数亿的电商/出海/内容团队老板。
+根据下面这些真实素材（客户提问 / 评论区 / 同行爆款标题），提炼 15 个短视频选题：
+1. 每个选题必须是“老板会转给下属”的具体问题，不要泛泛而谈；
+2. 优先包含数字、客户身份、反常识判断；
+3. 每条给出：封面标题（≤12字，问句或反常识）+ 一句话钩子 + 建议时长（30/60/90/150秒）。
+素材：{粘贴 5–10 条客户问题或评论}</pre>
+<p class="sub">素材来源：自己的客户聊天记录、同行视频评论区（原号评论区就有“准确率怎么样”“这跟 AI 没关系”这类高价值质疑，可以直接变成下一条选题）。</p>
+
+<h3>5.3 口播稿：把结构锁死，AI 只填内容</h3>
+<pre><span class="c"># 口播稿 Prompt（控制在 250–450 字，对应 60–100 秒）</span>
+你是「{你的名字}」，做{你的业务}。请按下面结构写一条抖音口播稿，全篇口语化、短句、每句不超过 20 字、不用书面语和“首先其次”。
+
+结构：
+① 0–3 秒钩子：一句反常识或一个具体数字（例：“客户宁愿把 100 万投给 AI，图什么？”）
+② 案例：一个客户/老板的真实场景，带身份和数字
+③ 拆解：把做法拆成 2–3 步，每步说清“谁做、做什么、怎么算合格”
+④ 观点：一句拔高（“不是 XX，而是 YY”）
+⑤ 结尾：把问题抛回给观众（“你们现在最卡的是制作，还是协作？”）
+
+选题：{粘贴选题}
+必须遵守：不出现“大家好”“今天给大家分享”；不堆形容词；数字要具体；结尾留一个提问。</pre>
+
+<h3>5.4 剪辑包装：用剪映把原号的“包装三件套”标准化</h3>
+<div class="grid2">
+  <div class="box"><h4>字幕</h4><ul>
+    <li>剪映「文本 → 智能字幕 → 识别字幕」，逐句校对（尤其数字和专业词）</li>
+    <li>样式：白字 + 黑描边，字号偏大，放底部安全区上方 1/4 处</li>
+    <li>关键词（AI、数字、结论）单独改成黄色或放大 120%</li>
+  </ul></div>
+  <div class="box"><h4>顶部标题 + 叠层</h4><ul>
+    <li>开头 0–3 秒固定一个顶部两行标题（白 + 黄），和封面一致</li>
+    <li>每 20–30 秒插一个“视觉锚点”：流程图 chips、后台截图、文档清单、录屏 3–5 秒</li>
+    <li>截图/流程图用画中画 + 圆角 + 轻微阴影，位置固定右上或居中</li>
+  </ul></div>
+</div>
+<pre><span class="c"># 让 AI 直接生成“流程 chips / 流程图”HTML，截图当叠层素材（尺寸 1080×400，透明背景或深色底）</span>
+请用 HTML+CSS 生成一张横向流程示意图，深色背景(#111)、白色粗体中文、圆角胶囊块、箭头连接：
+「AI执行 → 人工验收 → 竞品对标」，每个节点下方一行小字注释（≤8字）。
+输出完整 HTML，尺寸 1080×360，字体用系统黑体。</pre>
+
+<h3>5.5 封面：一个模板复用到底</h3>
+<ul>
+  <li><b>取图</b>：从视频第 1 秒截一帧（正脸、表情自然、背景不杂乱）</li>
+  <li><b>标题</b>：顶部两行，第一行白字（冲突/疑问），第二行黄字（答案/数字），每行 ≤6 字，总 ≤12 字</li>
+  <li><b>字体</b>：思源黑体 Heavy / 阿里巴巴普惠体 Bold，加 2–3px 黑色描边保证小图可读</li>
+  <li><b>AI 生成封面标题</b>（接在脚本后）：“给我 5 个 ≤12 字的封面标题，要求：第一行 4–6 字制造冲突，第二行 4–6 字给答案，含数字优先”</li>
+</ul>
+
+<h3>5.6 发布与复盘</h3>
+<ul>
+  <li>标签固定 5 个：1 个大词（#AI工作流）+ 1 个业务词（#企业AI落地）+ 1 个场景词（#AI剪辑）+ 2 个细分词</li>
+  <li>简介 = 封面标题 + 2–3 句正文摘要 + 5 个标签；评论区置顶一条引导提问</li>
+  <li>节奏：先按 <b>每周 3–4 条</b> 跑 8 周（参考原号 90 天 39 条），再按“收藏/点赞”筛出可复制的选题簇加倍投入</li>
+  <li>核心指标不是播放，是 <b>收藏率、完播、私信/主页访问</b>（B2B 获客号）</li>
+</ul>
+
+<h3>5.7 工具清单（国内可直接用）</h3>
+<div>
+  <span class="pill">写稿：豆包 / DeepSeek / Kimi / 通义千问</span>
+  <span class="pill">口播：真人手机拍摄（首选）</span>
+  <span class="pill">数字人：腾讯智影 / 闪剪 / HeyGen / 即梦对口型</span>
+  <span class="pill">AI 画面：即梦 / 可灵 / 海螺</span>
+  <span class="pill">剪辑字幕：剪映专业版（智能字幕 + 图文成片）</span>
+  <span class="pill">流程图/封面：AI 生成 HTML 截图 / 稿定设计 / Canva</span>
+  <span class="pill">配音（备选）：豆包语音 / 魔音工坊</span>
+</div>
+
+<h3>5.8 四条红线</h3>
+<ul>
+  <li><b>标注 AI</b>：平台要求对 AI 生成/合成内容做显著标识；数字人视频务必按平台规则勾选，避免限流</li>
+  <li><b>去 AI 味</b>：稿子要口语、有真实客户细节和数字；不要“赋能/闭环/抓手”这类词</li>
+  <li><b>客户信息脱敏</b>：案例里的公司名、数据、截图要打码或改倍数</li>
+  <li><b>不夸大收益</b>：“帮客户省 80% 时间”这类结论要能自圆其说，评论区一定会追问</li>
+</ul>
+
+<h2><span class="no">06</span>附录：39 条作品明细</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th class="num">#</th><th>日期</th><th>标题</th><th class="num">时长</th><th class="num">赞</th><th class="num">藏</th><th class="num">转</th><th class="num">评</th></tr></thead>
+  <tbody>
+  <tr>
+<td class="num">1</td><td class="mono">2026-12-18</td>
+<td>年营收10亿美元，这家公司的AI现状。</td><td class="num">126s</td>
+<td class="num">0</td><td class="num">1</td>
+<td class="num">0</td><td class="num">0</td></tr><tr>
+<td class="num">2</td><td class="mono">2026-12-16</td>
+<td>只是发布标题出一条视频，为什么会花一小时？</td><td class="num">38s</td>
+<td class="num">11</td><td class="num">3</td>
+<td class="num">2</td><td class="num">1</td></tr><tr>
+<td class="num">3</td><td class="mono">2026-12-15</td>
+<td>发布标题  剪辑自动化前，先把什么标准定下来？</td><td class="num">53s</td>
+<td class="num">37</td><td class="num">18</td>
+<td class="num">14</td><td class="num">7</td></tr><tr>
+<td class="num">4</td><td class="mono">2026-12-14</td>
+<td>企业AI落地，怎么让团队用上彼此的Skill？</td><td class="num">72s</td>
+<td class="num">15</td><td class="num">7</td>
+<td class="num">1</td><td class="num">2</td></tr><tr>
+<td class="num">5</td><td class="mono">2026-12-13</td>
+<td>食品客户感叹：素材长板怎么成了基础。 食品客户聊起素材生产：过去的长板，正在变成竞争的基础。企业AI转型，我更关注工具怎样进入团队协作、共同信息能否共享。产品、供应链和组织能力也要一起看；比较出片效率，别漏掉质量相同这个前提。</td><td class="num">108s</td>
+<td class="num">24</td><td class="num">9</td>
+<td class="num">10</td><td class="num">3</td></tr><tr>
+<td class="num">6</td><td class="mono">2026-12-12</td>
+<td>AI剪辑都用上了，我怎么还在招编导？ 团队用上AI，为什么我还在招编导？因为审美、内容体感和流程判断，依然需要人来把关。做企业AI改造，我更关心增量：先让AI筛竞品、打分，再把结果交给编导和剪辑判断。少盯着能减几个人，先看团队能不能把更多有效的内容做出来。</td><td class="num">126s</td>
+<td class="num">7</td><td class="num">2</td>
+<td class="num">0</td><td class="num">0</td></tr><tr>
+<td class="num">7</td><td class="mono">2026-12-11</td>
+<td>AI测品，产品还没做怎么测需求？ 新品还没开，怎么知道用户想不想要？做AI测品，可以先把产品概念做成视频或图文，看看大家会不会追问、关心什么。没动静就先放一放，有具体反馈再多测几轮，决定要不要开品或改功能。团队也可以把这一轮迭代变成下一条内容。</td><td class="num">119s</td>
+<td class="num">118</td><td class="num">83</td>
+<td class="num">35</td><td class="num">13</td></tr><tr>
+<td class="num">8</td><td class="mono">2026-12-10</td>
+<td>人走了，企业AI工作流能留下什么？ 培养了几个月的人离开，积累的经验还能留下多少？这次从一位客户愿意买贵模型的想法聊起，谈谈企业AI改造模型之外，工作流、Skill和历史数据的沉淀，同样值得看。你们的经验，是留在个人脑子里，还是已经能让团队复用？</td><td class="num">71s</td>
+<td class="num">2</td><td class="num">0</td>
+<td class="num">0</td><td class="num">0</td></tr><tr>
+<td class="num">9</td><td class="mono">2026-12-08</td>
+<td>别和AI拼执行力，真正要比什么？ 每天还在和AI拼谁做得快？孙哥这个观点值得想一想：更重要的是驾驭AI的能力。视频聊到AI剪辑工作流，也聊到一个人如何掌控多个AI员工。工具能做的事情越来越多，个人和企业要调整的，是怎么组织工作、把AI真正用起来。</td><td class="num">50s</td>
+<td class="num">4</td><td class="num">0</td>
+<td class="num">0</td><td class="num">0</td></tr><tr>
+<td class="num">10</td><td class="mono">2026-12-06</td>
+<td>AI视频工作流：实拍和AI怎么接？ 做品牌短视频，AI素材和实拍素材怎么接起来？这条拆解我们合作项目里的AI视频工作流：AI素材按片段制作后串联；实拍先挑有效片段，再分类、组合。工具之外，老板的决心、执行力和方法论，也影响团队能不能推进。</td><td class="num">163s</td>
+<td class="num">152</td><td class="num">102</td>
+<td class="num">40</td><td class="num">5</td></tr><tr>
+<td class="num">11</td><td class="mono">2026-12-05</td>
+<td>拜访客户后，我才知道他们在这样用AI 去客户公司聊完，才知道他们已把部分执行工作交给AI。做企业AI改造，剪辑、设计这类岗位能否接上工作流，前提是SOP完整。这里聊的是我的客户经历和个人判断，具体情况仍要具体看。还在手搓的流程，也可以重新看看。</td><td class="num">87s</td>
+<td class="num">32</td><td class="num">12</td>
+<td class="num">7</td><td class="num">1</td></tr><tr>
+<td class="num">12</td><td class="mono">2026-12-03</td>
+<td>企业AI改造：Skill很多，为什么还没连起来？</td><td class="num">30s</td>
+<td class="num">48</td><td class="num">22</td>
+<td class="num">1</td><td class="num">3</td></tr><tr>
+<td class="num">13</td><td class="mono">2026-12-02</td>
+<td>客户宁愿把100万投给AI，图什么？ 剪辑团队做企业AI落地，先看哪一段流程已经清楚、标准能不能说清。这条分享一个客户的自动化改造经历，也引用了他宁愿把预算投给AI和算力的原话。再回到具体工作：还在跟工具挨个聊天、一张张出图，和把流程接起来，差别在哪里？</td><td class="num">66s</td>
+<td class="num">28</td><td class="num">28</td>
+<td class="num">11</td><td class="num">0</td></tr><tr>
+<td class="num">14</td><td class="mono">2026-12-01</td>
+<td>客户同做3个亿，人效为什么差这么多？ 老板想把团队人效提上去，先看看员工是不是还在一张张做图、来回切软件 这次口播聊到两家客户：同做三个亿，团队人数却不同。企业AI改造还要看组织结构和管理要求 你们现在最卡的是制作，还是人员协作？</td><td class="num">62s</td>
+<td class="num">44</td><td class="num">13</td>
+<td class="num">5</td><td class="num">2</td></tr><tr>
+<td class="num">15</td><td class="mono">2026-11-29</td>
+<td>企业AI改造，先问业务怎么增长 内容团队忙着找竞品、反复剪片，先把时间花在哪看清楚企业AI改造可以从这里开始：让AI初筛、打分，编导再判断结构和内容。AI剪辑接住重复动作，人的审美和业务判断继续留在流程里。你们最耗时的是哪一步？</td><td class="num">127s</td>
+<td class="num">9</td><td class="num">3</td>
+<td class="num">0</td><td class="num">0</td></tr><tr>
+<td class="num">16</td><td class="mono">2026-11-26</td>
+<td>企业AI落地，老员工为什么不愿交经验？公司要做AI工作流，让老员工抽空把多年经验写成SOP。时间从哪儿挤？交完以后，自己的价值怎么算？</td><td class="num">109s</td>
+<td class="num">16</td><td class="num">2</td>
+<td class="num">0</td><td class="num">2</td></tr><tr>
+<td class="num">17</td><td class="mono">2026-11-25</td>
+<td>完播率低，应该先改哪一步？ 团队每天能产多少条，报表上看得见。做企业AI落地，我会接着问，这些视频带来转化和客资了吗？如果卡在完播率，就从开头和内容形式试起。FDE先和团队对齐要改善的指标，再用实际数据打磨AI工作流。</td><td class="num">70s</td>
+<td class="num">10</td><td class="num">1</td>
+<td class="num">0</td><td class="num">1</td></tr><tr>
+<td class="num">18</td><td class="mono">2026-11-23</td>
+<td>一天超50条，团队怎么做AI批量剪辑？ 代运营一忙起来，脚本和剪辑就容易堆在一起。视频里聊了一家公司怎么按视频类型分配AI编导，再让多个自动剪辑任务并行跑。我们合作的代运营团队，也把原来手做的环节改成了AI工作流。想试的话，先挑一类最常交付的视频跑一遍。</td><td class="num">100s</td>
+<td class="num">15</td><td class="num">6</td>
+<td class="num">0</td><td class="num">0</td></tr><tr>
+<td class="num">19</td><td class="mono">2026-11-23</td>
+<td>样品都寄出去了，怎么还没见达人发视频？做达人建联，可以把三种情况写进SOP。带货好的视频，确认授权后放回店铺复用。收样没发的，让AI跟进发布进度。平时有爆款、这次没发挥的，由运营聊聊下次怎么拍。</td><td class="num">98s</td>
+<td class="num">41</td><td class="num">18</td>
+<td class="num">8</td><td class="num">0</td></tr><tr>
+<td class="num">20</td><td class="mono">2026-10-24</td>
+<td>2个人近50个AI员工</td><td class="num">89s</td>
+<td class="num">33</td><td class="num">9</td>
+<td class="num">2</td><td class="num">0</td></tr><tr>
+<td class="num">21</td><td class="mono">2026-10-23</td>
+<td>100多个AI工作流，员工怎么管？ 100多个AI工作流，员工怎么管？</td><td class="num">89s</td>
+<td class="num">41</td><td class="num">22</td>
+<td class="num">7</td><td class="num">1</td></tr><tr>
+<td class="num">22</td><td class="mono">2026-10-18</td>
+<td>头部工厂素材全链路打法 工厂天天要新素材，一个生成师配一个剪辑，产量容易卡住。这条假发工厂案例，把AI KOC脚本、爆款开头和CTA转化分别做成工作流，一个人管理多条。做AI视频工作流搭建，先按视频类型拆任务，再让团队接着跑。</td><td class="num">95s</td>
+<td class="num">117</td><td class="num">69</td>
+<td class="num">18</td><td class="num">3</td></tr><tr>
+<td class="num">23</td><td class="mono">2026-10-17</td>
+<td>达人建联80%AI化 达人建联80%AI化</td><td class="num">98s</td>
+<td class="num">0</td><td class="num">2</td>
+<td class="num">3</td><td class="num">0</td></tr><tr>
+<td class="num">24</td><td class="mono">2026-10-16</td>
+<td>日产100条视频，应该是一个人的工作量才 日产100条视频，应该是一个人的工作量才对</td><td class="num">108s</td>
+<td class="num">8</td><td class="num">3</td>
+<td class="num">1</td><td class="num">1</td></tr><tr>
+<td class="num">25</td><td class="mono">2026-10-15</td>
+<td>把已有直播切成短片，再用AI视频批量剪辑加字幕和动效，分别用于挂车、引流直播间。先复用现有素材，再看增量结果；每家公司适合的场景不同，别照搬一套工作流。</td><td class="num">75s</td>
+<td class="num">7</td><td class="num">0</td>
+<td class="num">2</td><td class="num">0</td></tr><tr>
+<td class="num">26</td><td class="mono">2026-10-13</td>
+<td>视频获客完全可以工作流话！ 老板拍视频获客，客户凭什么选你？</td><td class="num">65s</td>
+<td class="num">20</td><td class="num">4</td>
+<td class="num">1</td><td class="num">0</td></tr><tr>
+<td class="num">27</td><td class="mono">2026-10-12</td>
+<td>月薪一万一下的运营80%AI能干 运营每天扒竞品、拆视频，剪辑还在逐条赶工？企业AI落地，可以先接走这些重复动作把竞品打法、发布数量、视频类型拆清，再让剪辑工作流批量跑。人把精力放在验收：成品效果过不过关，跟竞品相比差在哪。别只看生成了多少条。</td><td class="num">33s</td>
+<td class="num">94</td><td class="num">42</td>
+<td class="num">14</td><td class="num">3</td></tr><tr>
+<td class="num">28</td><td class="mono">2026-10-11</td>
+<td>日产一万条视频的公司揭秘 快消品客户日产约1万条视频，靠的不只是生成工具。AI视频批量生成要串起编导、生成、混剪：人审脚本，分镜控画面，实拍与AI片段再组合。产量能放大，质量和业务效果仍要单独验收。</td><td class="num">72s</td>
+<td class="num">79</td><td class="num">51</td>
+<td class="num">14</td><td class="num">1</td></tr><tr>
+<td class="num">29</td><td class="mono">2026-10-10</td>
+<td>开品怕压货？AI先测需求，再做产品 做新品，别等开模生产完才问有没有人要。用AI工作流先做视频和图文，测评论、咨询和需求；有反馈再深入验证、推进开品。注意，热闹不等于订单。你最想先测哪个新品？</td><td class="num">140s</td>
+<td class="num">218</td><td class="num">151</td>
+<td class="num">54</td><td class="num">3</td></tr><tr>
+<td class="num">30</td><td class="mono">2026-10-06</td>
+<td>42类AI工作流用上后，内容团队变了 42类AI工作流用上后，内容团队变了</td><td class="num">56s</td>
+<td class="num">19</td><td class="num">8</td>
+<td class="num">4</td><td class="num">0</td></tr><tr>
+<td class="num">31</td><td class="mono">2026-10-02</td>
+<td>品牌BD别再手动催达人了，AI能接这些活 品牌BD每天忙着筛达人、发邮件、催作品，这些重复动作可以拆给AI。做AI工作流搭建，也把选题和脚本参考接进去，让达人拿到产品后更容易开拍。合作判断和内容审核，仍由人把关。</td><td class="num">84s</td>
+<td class="num">3</td><td class="num">3</td>
+<td class="num">2</td><td class="num">0</td></tr><tr>
+<td class="num">32</td><td class="mono">2026-10-01</td>
+<td>日产1万条视频的团队，AI工作流怎么分工 内容团队想扩产，别把所有视频塞进一条工作流。这个案例把爆款裂变和创意内容分开，按类型做AI工作流搭建，再安排专人负责。工具选什么，也要放进团队里试跑，不是搭完就算结束。</td><td class="num">72s</td>
+<td class="num">93</td><td class="num">79</td>
+<td class="num">23</td><td class="num">3</td></tr><tr>
+<td class="num">33</td><td class="mono">2026-09-30</td>
+<td>AI工作流搭建，我更在意这次测了多少品 做 AI工作流搭建，我更在意“这次测试帮你排除了哪个方向”，而不只是“今天多出了多少条”。内容产量增加，要能服务后面的开品判断。</td><td class="num">109s</td>
+<td class="num">302</td><td class="num">251</td>
+<td class="num">54</td><td class="num">6</td></tr><tr>
+<td class="num">34</td><td class="mono">2026-09-28</td>
+<td>工厂做短视频，爆款复刻只是第一步 食品厂要做短视频，想要的往往不止一种素材：有人物分享、有产品展示，也有剧情和广告片。拿同一套流程硬做，最后很容易条数不少，类型却没铺开</td><td class="num">92s</td>
+<td class="num">11</td><td class="num">2</td>
+<td class="num">3</td><td class="num">0</td></tr><tr>
+<td class="num">35</td><td class="mono">2026-09-27</td>
+<td>AI工作流的可迁移行才是竞争力，详细拆解 内容团队每天都在出视频，换个新品，却又要从头找对标、抄脚本。忙了这么久，到底留下了什么？</td><td class="num">89s</td>
+<td class="num">1</td><td class="num">2</td>
+<td class="num">1</td><td class="num">0</td></tr><tr>
+<td class="num">36</td><td class="mono">2026-09-25</td>
+<td>参考视频找了一堆，AI也用上了，做出来却只是换了产品的同一条。想再做一批新素材，又不知道改哪里</td><td class="num">89s</td>
+<td class="num">8</td><td class="num">7</td>
+<td class="num">1</td><td class="num">0</td></tr><tr>
+<td class="num">37</td><td class="mono">2026-09-23</td>
+<td>AI视频别只照搬，1:1复刻是最基本策略 照着爆款做完，下次换产品、换人群，又得重新找参考。内容团队缺的，可能是一份能反复使用的元素库</td><td class="num">88s</td>
+<td class="num">5</td><td class="num">2</td>
+<td class="num">0</td><td class="num">1</td></tr><tr>
+<td class="num">38</td><td class="mono">2026-09-21</td>
+<td>老板推企业A化，老员工却不配合 想让老员工把多年经验整理给AI，他却迟迟不动。先别急着认定他不配合，换个位置想：如果教会AI之后，自己的岗位怎么办都没说清，谁愿意毫无顾虑地交出经验？</td><td class="num">109s</td>
+<td class="num">4</td><td class="num">1</td>
+<td class="num">1</td><td class="num">0</td></tr><tr>
+<td class="num">39</td><td class="mono">2026-09-19</td>
+<td>AI视频越做越多，公司利润却没有增长 团队交上来的视频越来越多，能拿去投、能带来咨询和成交的，却没多几条。那这套 AI 工作流，到底替公司解决了什么？</td><td class="num">70s</td>
+<td class="num">4</td><td class="num">3</td>
+<td class="num">3</td><td class="num">0</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="sub">注：账号显示 43 条作品，接口可抓取 39 条（可能含私密/删除/不可见内容）；点赞等为 2026-12-26 快照。未对音频做转写，文案结论来自视频简介、封面、抽帧字幕与画面。</p>
+
+<div class="foot">
+  拆解报告 · 数据来源：抖音公开主页与作品接口 · 抽帧样本 6 条 · 生成于 2026-12-26
+</div>
+</div>
+</body>
+</html>

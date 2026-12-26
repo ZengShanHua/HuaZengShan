@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 01 条脚本包 · 批量剪辑先定 3 条标准</title>
+<style>
+  :root { --ink:#1b1b1f; --sub:#5d5d66; --line:#e6e3dc; --paper:#faf8f4; --card:#fff; --accent:#e8a300; --soft:#fff3d1; --green:#2f7d5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.75; font-size:15px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:44px 28px 80px; }
+  header { border-bottom:3px solid var(--ink); padding-bottom:22px; margin-bottom:28px; }
+  .kicker { font-size:12px; letter-spacing:.16em; color:var(--accent); font-weight:700; }
+  h1 { font-size:30px; margin:8px 0 6px; line-height:1.3; }
+  .lede { color:var(--sub); margin:0; font-size:14.5px; }
+  .chips { margin-top:12px; }
+  .pill { display:inline-block; font-size:12px; border:1px solid var(--line); background:#fff; border-radius:20px; padding:2px 10px; margin:3px 5px 0 0; color:#444; }
+  .pill.hot { background:var(--soft); border-color:#f0d48a; color:#7a5600; }
+  h2 { font-size:20px; margin:44px 0 4px; padding-top:8px; border-top:1px solid var(--line); }
+  h2 .no { color:var(--accent); font-family:ui-monospace,Menlo,monospace; font-size:14px; margin-right:8px; }
+  h3 { font-size:15.5px; margin:22px 0 4px; }
+  p { margin:6px 0; }
+  .sub { color:var(--sub); font-size:13px; }
+  .script { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px 22px 14px; margin:14px 0; }
+  .para { padding:12px 0 8px; border-bottom:1px dashed var(--line); }
+  .para:last-child { border-bottom:0; }
+  .para-head { display:flex; gap:10px; align-items:center; margin-bottom:2px; }
+  .sec { font-size:12px; font-weight:700; background:var(--ink); color:#fff; padding:1px 10px; border-radius:20px; }
+  .time { font-size:12px; color:var(--accent); font-family:ui-monospace,Menlo,monospace; font-weight:700; }
+  .para p { font-size:16px; margin:4px 0; }
+  mark { background:linear-gradient(transparent 58%, #ffe08a 58%); color:inherit; padding:0 2px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:12px 0; font-size:13.5px; }
+  th { background:#f3efe7; text-align:left; padding:8px 10px; font-size:12.5px; color:#4a4a52; white-space:nowrap; }
+  td { padding:8px 10px; border-top:1px solid var(--line); vertical-align:top; }
+  td.t { font-family:ui-monospace,Menlo,monospace; font-size:12.5px; white-space:nowrap; color:var(--accent); font-weight:700; }
+  figure { margin:12px 0; }
+  figure img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  figcaption { font-size:12.5px; color:var(--sub); margin-top:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; }
+  .box h4 { margin:0 0 4px; font-size:14px; }
+  .box ul { margin:4px 0 0; padding-left:18px; }
+  .box li { margin:3px 0; font-size:13.5px; }
+  .note { background:#fffaf0; border:1px solid #f0d48a; border-left:4px solid var(--accent); border-radius:0 10px 10px 0; padding:12px 16px; margin:14px 0; font-size:13.5px; }
+  .ok { color:var(--green); font-weight:700; }
+  .titles li { margin:5px 0; }
+  .titles b { background:var(--soft); padding:1px 6px; border-radius:4px; }
+  .filelist a, td a { color:#2a5db0; text-decoration:none; }
+  .foot { margin-top:40px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:#8a8a93; }
+  @media (max-width:720px) { .grid2 { grid-template-columns:1fr; } h1 { font-size:24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">FIRST VIDEO SCRIPT KIT · 第 01 条</div>
+  <h1>批量剪辑前，先把这 3 条标准定下来</h1>
+  <p class="lede">方向：AI 视频/剪辑实操 · 形式：真人自拍 + AI 辅助 · 目标时长：约 86 秒（397 字，按 4.6 字/秒估算）</p>
+  <div class="chips">
+    <span class="pill hot">同款爆款结构：反常识钩子 → 客户案例 → 3 步拆解 → 观点 → 提问结尾</span>
+    <span class="pill">叠层素材已做好：流程图 + 验收清单</span>
+    <span class="pill">封面模板已做好</span>
+  </div>
+</header>
+
+<h2><span class="no">01</span>口播稿（可直接照着念）</h2>
+<p class="sub">短句、口语、每句一个信息点。黄色标记是建议重读 / 加字幕高亮的关键词。时间按 4.6 字/秒估算，实际可快可慢。</p>
+<div class="script">
+  <div class="para"><div class="para-head"><span class="sec">钩子</span><span class="time">0:00 – 0:09</span></div><p>用 <mark>AI</mark> 剪一条视频，为什么有时候比手剪还慢？</p><p>不是工具不行，是你把 <mark>AI</mark> 用在了最不该自动化的地方。</p></div><div class="para"><div class="para-head"><span class="sec">案例</span><span class="time">0:09 – 0:24</span></div><p>上周看了一个做家居出海的团队。</p><p>三个人，一天要出 <mark>20 条</mark>短视频。</p><p>素材库里有 800 多条实拍，剪辑每天花两个小时找片段、对字幕。</p><p>上了 <mark>AI</mark> 之后，第一周的产量反而掉了。</p></div><div class="para"><div class="para-head"><span class="sec">拆解</span><span class="time">0:24 – 1:06</span></div><p>问题出在顺序。我们把流程倒过来，只改了三步。</p></div><div class="para"><p>第一步，先定<mark>验收标准</mark>，再开剪。</p><p>成片什么样算合格？<mark>前 3 秒</mark>有没有钩子，字幕有没有错字，结尾有没有引导。</p><p>写成 3 条，贴在群里。</p></div><div class="para"><p>第二步，素材先<mark>打标</mark>，再进 <mark>AI</mark>。</p><p>按“钩子、过程、结果”三类<mark>打标</mark>签，三个人半小时能标 100 条。</p><p><mark>AI</mark> <mark>粗剪</mark>只负责从每类里挑片段拼接，<mark>不碰创意</mark>。</p></div><div class="para"><p>第三步，人只改两个地方：<mark>前 3 秒</mark>和最后 5 秒。</p><p>中间 80% 的<mark>粗剪</mark>直接放行，60 分就能进人工，别追求一次到位。</p><p>跑了两周，同样三个人，一天从 <mark>20 条</mark>做到 <mark>35 条</mark>，返工少了一半。</p></div><div class="para"><div class="para-head"><span class="sec">观点</span><span class="time">1:06 – 1:16</span></div><p>所以 <mark>AI</mark> 剪辑真正省掉的，不是剪辑时间，是<mark>反复确认</mark>的时间。</p><p><mark>先有标准</mark>，再有自动化。标准越清楚，<mark>AI</mark> 越好用。</p></div><div class="para"><div class="para-head"><span class="sec">结尾</span><span class="time">1:16 – 1:26</span></div><p>你们团队剪一条视频，最花时间的是找素材、剪，还是改？</p><p>评论区说说。觉得有用先<mark>收藏</mark>，下一条我拆怎么给素材<mark>打标</mark>。</p></div>
+</div>
+<div class="note"><b>替换提示：</b>「案例」段里的“家居出海团队 / 3 个人 / 20 条 / 800 条素材 / 35 条”是按原号风格写的<b>示例数据</b>，发布前请换成你自己的真实经历或客户数据（客户信息记得脱敏）。<br>
+如果暂时没有客户案例，把「案例」段换成自己版本：<br>
+“我自己剪一条 60 秒的视频，光找素材、对字幕就要 40 分钟。上周把顺序倒过来，同样一批素材，20 分钟出一条。”</div>
+
+<h2><span class="no">02</span>分镜 &amp; 叠层时间表</h2>
+<table>
+  <thead><tr><th>时间</th><th>画面（自拍）</th><th>字幕 / 叠层</th><th>素材</th></tr></thead>
+  <tbody>
+    <tr><td class="t">0:00–0:09</td><td>正脸近景，看镜头，语速稍快</td><td>顶部两行标题「批量剪辑 / 先定3条标准」；底部字幕“AI剪视频，为什么比手剪还慢？”</td><td>—</td></tr><tr><td class="t">0:09–0:24</td><td>切走路/工位，中景，边走边说</td><td>底部白字字幕；关键词「20条」「800条」「反而掉了」标黄</td><td>—</td></tr><tr><td class="t">0:24–0:30</td><td>自拍继续，人略靠下，留出上方空间</td><td>顶部叠流程图：素材打标 → AI粗剪 → 人工验收（约 6 秒）</td><td><a href="assets/overlay_flow.png">overlay_flow.png</a></td></tr><tr><td class="t">0:28–0:39</td><td>自拍，手势比“1”</td><td>0:30 起叠验收清单（约 9 秒），说到哪条强调哪条</td><td><a href="assets/overlay_checklist.png">overlay_checklist.png</a></td></tr><tr><td class="t">0:39–0:51</td><td>自拍，手势比“2”</td><td>字幕关键词：「三类打标」「半小时100条」「不碰创意」</td><td>—</td></tr><tr><td class="t">0:51–1:06</td><td>自拍，手势比“3”；说到结果时停半秒</td><td>字幕大字「20 条 → 35 条」「返工少一半」</td><td>—</td></tr><tr><td class="t">1:06–1:16</td><td>收尾正脸，看镜头，语气放慢</td><td>字幕「省掉的不是剪辑时间，是反复确认的时间」</td><td>—</td></tr><tr><td class="t">1:16–1:26</td><td>微笑看镜头，停顿 1 秒</td><td>结尾提问 + 引导评论；屏幕下方小字“下一条：素材怎么打标”</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h3>叠层素材预览（透明 PNG，1080 宽，直接拖进剪映当画中画）</h3>
+<figure>
+  <img src="assets/overlay_flow.png" alt="流程图叠层">
+  <figcaption>overlay_flow.png · 1080×360 透明底 · 放在画面上方 1/4 处，出现约 6 秒</figcaption>
+</figure>
+<figure>
+  <img src="assets/overlay_checklist.png" alt="验收清单叠层">
+  <figcaption>overlay_checklist.png · 1080×600 透明底 · 放在画面中上部，出现约 9 秒</figcaption>
+</figure>
+
+<h2><span class="no">03</span>封面</h2>
+<div class="grid2">
+  <figure style="margin:0">
+    <img src="assets/cover_template.png" alt="封面模板">
+    <figcaption>cover_template.png · 1080×1920 · 把虚线框换成你视频第 1 秒的自拍帧即可</figcaption>
+  </figure>
+  <div>
+    <h3 style="margin-top:0">5 个备选封面标题（两行，各 ≤6 字）</h3>
+    <ul class="titles">
+      <li><b>批量剪辑 / 先定3条标准</b>（主推）</li>
+      <li><b>AI剪视频 / 为什么更慢</b></li>
+      <li><b>30条视频 / 一个人剪完</b></li>
+      <li><b>AI剪辑 / 别从工具开始</b></li>
+      <li><b>剪得慢 / 不是手速问题</b></li>
+    </ul>
+    <p class="sub">规则：第一行白字制造冲突/疑问，第二行黄字给答案或数字；粗黑体 + 黑描边；总字数 ≤12。</p>
+    <h3>封面制作 3 步</h3>
+    <ul class="titles">
+      <li>1. 剪映里截第 1 秒画面 → 导出静帧</li>
+      <li>2. 用 cover_template.png 当底图，把自拍帧贴进虚线框</li>
+      <li>3. 只改两行标题文字，其他不动，保持账号封面统一</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="no">04</span>发布信息（直接复制）</h2>
+<div class="box">
+  <h4>标题</h4>
+  <p>批量剪辑前，先把这 3 条标准定下来</p>
+  <h4>简介</h4>
+  <p>三个人一天 20 条视频，上了 AI 产量反而掉了。不是工具不行，是顺序错了：先定验收标准，再让素材打标，AI 只做粗剪，人只改前 3 秒和结尾。跑了两周，20 条做到 35 条。你们团队剪一条视频，最花时间的是找素材、剪，还是改？<br>#AI剪辑 #AI视频工作流 #批量剪辑 #剪辑自动化 #AI工作流</p>
+  <h4>置顶评论</h4>
+  <p>你们现在剪一条视频，最花时间的是哪一步？找素材 / 剪 / 改？</p>
+</div>
+
+<h2><span class="no">05</span>拍摄 + 剪辑清单</h2>
+<div class="grid2">
+  <div class="box">
+    <h4>拍（手机就够）</h4>
+    <ul>
+      <li>竖屏 1080×1920，30fps，前置摄像头，擦干净镜头</li>
+      <li>场景：晚上走路 / 白天小区 / 工位，和原号一致，越日常越可信</li>
+      <li>分段录：每段 15–25 秒，说错就停，重录这一段（后期跳剪）</li>
+      <li>看镜头说话，像跟朋友聊天；每句结尾停半拍，方便剪</li>
+      <li>讲到“三步”时用手指比 1、2、3，画面有动作更抓人</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h4>剪（剪映专业版）</h4>
+    <ul>
+      <li>导入 → 文本 → 智能字幕 → 识别 → <b>逐条校对数字和“粗剪 / 打标”等词</b></li>
+      <li>字幕样式：白色粗体 + 黑描边，放底部安全区上方；关键词改黄</li>
+      <li>0 秒起加顶部两行标题（和封面一致），其余时间不加</li>
+      <li>按时间表叠 overlay_flow.png 和 overlay_checklist.png</li>
+      <li>剪掉所有“嗯、啊、停顿”，每 8–12 秒一个跳剪</li>
+      <li>加轻背景音乐（音量 10–15%），不加花哨转场</li>
+      <li>导出 1080p / 30fps，首帧就是封面帧</li>
+    </ul>
+  </div>
+</div>
+
+<h3>发布前 30 秒自检</h3>
+<ul>
+  <li class="ok">前 3 秒有没有说出“反常识 + 数字”？</li>
+  <li class="ok">有没有 1 张叠层图（流程图或清单）？</li>
+  <li class="ok">字幕有没有错字，数字有没有对上？</li>
+  <li class="ok">封面两行字在手机小图下能不能看清？</li>
+  <li class="ok">结尾有没有把问题抛给观众？</li>
+  <li class="ok">案例数据是否换成了真实数据？</li>
+</ul>
+
+<h2><span class="no">06</span>文件清单</h2>
+<div class="box filelist">
+  <ul>
+    <li><a href="assets/overlay_flow.png">assets/overlay_flow.png</a> — 流程图叠层（1080×360，透明底）</li>
+    <li><a href="assets/overlay_checklist.png">assets/overlay_checklist.png</a> — 验收清单叠层（1080×600，透明底）</li>
+    <li><a href="assets/cover_template.png">assets/cover_template.png</a> — 封面模板（1080×1920）</li>
+    <li><a href="微言FDE_视频拆解与AI制作方案.html">微言FDE_视频拆解与AI制作方案.html</a> — 完整拆解报告（选题 / 写稿 / 包装方法都在里面）</li>
+  </ul>
+</div>
+
+<div class="foot">第 01 条脚本包 · 2026-12-26 · 配合《微言FDE 视频拆解与 AI 制作方案》使用</div>
+</div>
+</body>
+</html>
