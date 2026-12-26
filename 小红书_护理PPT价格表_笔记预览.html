@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书笔记包 · 护理PPT价格表（8 图 + 文案 + 标签）</title>
+<style>
+  :root { --ink:#1b1b1f; --sub:#5d5d66; --line:#e6e3dc; --paper:#f6f4ef; --card:#fff; --red:#ff2e4d; --accent:#123B36; --teal:#17A398; --yellow:#FFC24B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-size:15px; line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:36px 24px 80px; }
+  header { border-bottom:3px solid var(--ink); padding-bottom:20px; margin-bottom:28px; }
+  .kicker { font-size:12px; letter-spacing:.16em; color:var(--teal); font-weight:800; }
+  h1 { font-size:28px; margin:8px 0 6px; line-height:1.3; }
+  .lede { color:var(--sub); font-size:14px; margin:0; }
+  .cols { display:grid; grid-template-columns:420px 1fr; gap:30px; align-items:start; }
+  @media (max-width:980px) { .cols { grid-template-columns:1fr; } }
+
+  /* phone mock */
+  .phone { background:#000; border-radius:44px; padding:12px; box-shadow:0 24px 60px rgba(0,0,0,.22); position:sticky; top:20px; }
+  .screen { background:#fff; border-radius:34px; overflow:hidden; position:relative; }
+  .status { height:34px; display:flex; align-items:center; justify-content:space-between; padding:0 18px; font-size:11px; font-weight:700; }
+  .notehead { display:flex; align-items:center; justify-content:space-between; padding:4px 14px 10px; }
+  .notehead .back { font-size:20px; color:#333; }
+  .notehead .avatar { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; }
+  .notehead .avatar i { width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#17A398,#FFC24B); display:inline-block; }
+  .notehead .follow { background:var(--red); color:#fff; font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:999px; }
+  .carousel { position:relative; background:#f0eee9; aspect-ratio:3/4; overflow:hidden; }
+  .carousel img { width:100%; height:100%; object-fit:cover; display:block; }
+  .dots { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:5px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55); }
+  .dots i.on { background:#fff; width:14px; border-radius:4px; }
+  .counter { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.45); color:#fff; font-size:11px; padding:2px 9px; border-radius:999px; }
+  .content { padding:14px 16px 8px; }
+  .ptitle { font-size:17px; font-weight:800; line-height:1.4; }
+  .pbody { font-size:13px; color:#333; white-space:pre-wrap; line-height:1.75; margin-top:10px; max-height:270px; overflow:auto; }
+  .ptags { margin-top:8px; font-size:13px; color:#1d5fbf; line-height:1.9; }
+  .ptags span { margin-right:6px; }
+  .bar { display:flex; align-items:center; gap:10px; padding:10px 14px; border-top:1px solid #eee; font-size:12px; color:#666; }
+  .bar .input { flex:1; background:#f4f4f4; border-radius:999px; padding:7px 14px; color:#999; }
+  .bar .like { color:#999; font-weight:700; } .bar .like b { color:var(--red); }
+  .thumbs { display:flex; gap:8px; overflow:auto; padding:10px 14px 14px; }
+  .thumbs img { width:52px; height:70px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; opacity:.75; flex:none; }
+  .thumbs img.on { border-color:var(--red); opacity:1; }
+
+  /* right column */
+  h2 { font-size:19px; margin:26px 0 4px; padding-top:10px; border-top:1px solid var(--line); }
+  h2:first-child { margin-top:0; border-top:0; padding-top:0; }
+  h2 .no { color:var(--teal); font-family:ui-monospace,Menlo,monospace; font-size:13px; margin-right:8px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:10px 0; }
+  .copyrow { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .copyrow .lab { font-size:12px; font-weight:800; color:var(--sub); letter-spacing:.04em; }
+  button.copy { border:1px solid var(--line); background:#fff; border-radius:999px; font-size:12px; padding:4px 12px; cursor:pointer; color:var(--ink); }
+  button.copy:hover { background:#f3f1ea; }
+  button.copy.done { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .titlelist { list-style:none; padding:0; margin:6px 0 0; }
+  .titlelist li { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:7px 0; border-top:1px dashed var(--line); font-size:14px; }
+  .titlelist li:first-child { border-top:0; }
+  .titlelist li b { font-weight:700; }
+  .titlelist .len { font-size:11px; color:#9a9aa2; white-space:nowrap; }
+  .titlelist li.rec { background:#fffaf0; margin:0 -8px; padding:8px; border-radius:8px; border-top:0; }
+  pre.body { white-space:pre-wrap; word-break:break-word; margin:0; font-family:inherit; font-size:14px; line-height:1.85; }
+  .tagwrap { display:flex; flex-wrap:wrap; gap:6px; }
+  .tagwrap span { background:#eef4ff; color:#1d5fbf; font-size:13px; padding:2px 10px; border-radius:999px; }
+  .note { background:#fffaf0; border:1px solid #f0d48a; border-left:4px solid var(--yellow); border-radius:0 10px 10px 0; padding:10px 14px; font-size:13px; margin:10px 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:720px) { .grid2 { grid-template-columns:1fr; } }
+  .box h4 { margin:0 0 4px; font-size:13.5px; }
+  .box ul { margin:4px 0 0; padding-left:18px; font-size:13.5px; }
+  .box li { margin:2px 0; }
+  .imggrid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .imggrid figure { margin:0; }
+  .imggrid img { width:100%; border-radius:8px; border:1px solid var(--line); display:block; }
+  .imggrid figcaption { font-size:11.5px; color:var(--sub); margin-top:4px; text-align:center; }
+  .foot { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:#8a8a93; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">XIAOHONGSHU NOTE KIT · 护理PPT 价目表</div>
+  <h1>小红书笔记包：护理PPT制作价格表</h1>
+  <p class="lede">8 张 3:4 图片（1080×1440）· 5 个备选标题 · 正文 · 12 个标签 · 置顶评论 · 发布建议。左侧是手机端笔记预览，右侧文案可直接复制。</p>
+</header>
+
+<div class="cols">
+  <!-- ================= phone preview ================= -->
+  <div class="phone">
+    <div class="screen">
+      <div class="status"><span>21:30</span><span>●●● 5G ▮▮▮</span></div>
+      <div class="notehead">
+        <span class="back">‹</span>
+        <div class="avatar"><i></i>护理PPT · 小助手</div>
+        <span class="follow">关注</span>
+      </div>
+      <div class="carousel">
+        <img id="mainimg" src="xhs_images/01_封面.png" alt="笔记图片">
+        <div class="counter"><span id="curno">1</span>/8</div>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="content">
+        <div class="ptitle" id="ptitle">护理PPT价格表｜明码标价不踩坑</div>
+        <div class="pbody" id="pbody"></div>
+        <div class="ptags" id="ptags"></div>
+      </div>
+      <div class="bar">
+        <span>♡</span><span>☆</span>
+        <span class="input">说点什么...</span>
+        <span class="like">♡ <b>赞</b></span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+
+  <!-- ================= copy & assets ================= -->
+  <div>
+    <h2><span class="no">01</span>标题（选 1 个，≤20 字）</h2>
+    <div class="box">
+      <ul class="titlelist" id="titlelist"></ul>
+    </div>
+
+    <h2><span class="no">02</span>正文（直接复制）</h2>
+    <div class="box">
+      <div class="copyrow"><span class="lab">BODY</span><button class="copy" data-target="bodyText">复制正文</button></div>
+      <pre class="body" id="bodyText"></pre>
+    </div>
+
+    <h2><span class="no">03</span>标签（12 个，建议放正文末尾）</h2>
+    <div class="box">
+      <div class="copyrow"><span class="lab">TAGS</span><button class="copy" data-target="tagText">复制标签</button></div>
+      <div class="tagwrap" id="tagwrap"></div>
+      <pre id="tagText" style="display:none"></pre>
+    </div>
+
+    <h2><span class="no">04</span>置顶评论 &amp; 私信话术</h2>
+    <div class="grid2">
+      <div class="box">
+        <h4>置顶评论</h4>
+        <p style="margin:0;font-size:13.5px">做护理PPT最怕的不是贵，是改到怀疑人生😂 你们被哪个坑过？</p>
+      </div>
+      <div class="box">
+        <h4>私信自动回复</h4>
+        <p style="margin:0;font-size:13.5px">收到～发我：①用途（查房/个案/答辩/品管圈）②页数或汇报时长 ③截止时间，我帮你选档报价，先出 2 页样稿～</p>
+      </div>
+    </div>
+
+    <h2><span class="no">05</span>发布建议</h2>
+    <div class="box">
+      <ul>
+        <li><b>封面</b>：用第 1 张（大标题 + 18 元/页起贴纸），首图决定点击率</li>
+        <li><b>图片顺序</b>：01 封面 → 02 价格总览 → 03 三档对比 → 04 套餐 → 05 场景选档 → 06 流程 → 07 避坑 → 08 FAQ 引导</li>
+        <li><b>发布时间</b>：19:00–22:00（护士下班 / 夜班交接后刷手机高峰）；周日、周一晚更佳</li>
+        <li><b>评论区</b>：发布后立刻自评置顶，引导“扣护理”；有人评论就回“已私”，把流量往私信带</li>
+        <li><b>价格</b>：图片里的 18/30/58、套餐价是示例，按你自己的成本改完再发（改 <code>xhs_images</code> 需要重新出图可找我）</li>
+      </ul>
+    </div>
+
+    <h2><span class="no">06</span>8 张图片（1080×1440，点开可看大图）</h2>
+    <div class="imggrid">
+      <figure><a href="xhs_images/01_封面.png" target="_blank"><img src="xhs_images/01_封面.png" alt=""></a><figcaption>01 封面</figcaption></figure>
+      <figure><a href="xhs_images/02_价格总览.png" target="_blank"><img src="xhs_images/02_价格总览.png" alt=""></a><figcaption>02 价格总览</figcaption></figure>
+      <figure><a href="xhs_images/03_三档对比.png" target="_blank"><img src="xhs_images/03_三档对比.png" alt=""></a><figcaption>03 三档对比</figcaption></figure>
+      <figure><a href="xhs_images/04_套餐打包价.png" target="_blank"><img src="xhs_images/04_套餐打包价.png" alt=""></a><figcaption>04 套餐打包价</figcaption></figure>
+      <figure><a href="xhs_images/05_场景选档.png" target="_blank"><img src="xhs_images/05_场景选档.png" alt=""></a><figcaption>05 场景选档</figcaption></figure>
+      <figure><a href="xhs_images/06_流程交付.png" target="_blank"><img src="xhs_images/06_流程交付.png" alt=""></a><figcaption>06 流程交付</figcaption></figure>
+      <figure><a href="xhs_images/07_避坑指南.png" target="_blank"><img src="xhs_images/07_避坑指南.png" alt=""></a><figcaption>07 避坑指南</figcaption></figure>
+      <figure><a href="xhs_images/08_FAQ与引导.png" target="_blank"><img src="xhs_images/08_FAQ与引导.png" alt=""></a><figcaption>08 FAQ 与引导</figcaption></figure>
+    </div>
+
+    <div class="foot">笔记包 · 2026-12-27 · 图片由脚本生成，可直接替换价格后重新出图</div>
+  </div>
+</div>
+</div>
+
+<script>
+const TITLES = [
+  ['护理PPT价格表｜明码标价不踩坑', true],
+  ['护理PPT代做多少钱？价目表全公开', false],
+  ['护理查房PPT 18元/页起｜避坑4条', false],
+  ['做护理PPT前，先看这张价目表', false],
+  ['护理PPT三档报价｜学生党也做得起', false],
+];
+const BODY = `做护理PPT的姐妹，先把这张价目表存下来📌
+
+问了一圈，价格从 9.9 到 200+/页都有。
+差别不在贵不贵，在于你买的是什么。
+
+我们直接把价格摊开写👇
+
+🟢 基础版 18元/页
+纯排版美化｜套模板、统一字体图表
+适合：日常资料、简单课件
+
+🔵 标准版 30元/页（最多人选）
+内容逻辑梳理＋版式设计＋封面目录
+适合：护理查房、病例汇报、个案护理、护理教学
+
+🟠 答辩版 58元/页
+全定制设计＋数据图表＋动画＋逐页讲稿备注
+适合：职称答辩、竞聘、品管圈QCC、技能竞赛
+
+📦 套餐打包（标准版）：
+10页 268｜20页 499｜30页 699
+都含 3 次免费修改，交付可编辑源文件＋PDF
+
+⚠️ 找代做前，先避这 4 个坑
+1️⃣ “9.9元/页”多半是套模板引流，改两页就开始加钱
+2️⃣ “无限修改”要写清次数，口头承诺不算
+3️⃣ 只给PDF不给源文件，答辩前想改一页都难
+4️⃣ 查房、个案都有固定结构，找懂护理的比找便宜的省事
+
+⏱ 流程：发资料 → 定档报价 → 初稿（标准3天/答辩5天）→ 修改 → 交付
+🔒 患者信息全程打码，资料不外传
+
+评论区扣「护理」，发你完整报价单＋查房PPT结构模板～`;
+const TAGS = ['#护理PPT','#护理查房PPT','#护理个案汇报','#护士职称答辩','#品管圈','#护理教学','#PPT代做','#PPT价格表','#医学PPT','#PPT模板','#护士日常','#答辩PPT'];
+const IMGS = ['01_封面','02_价格总览','03_三档对比','04_套餐打包价','05_场景选档','06_流程交付','07_避坑指南','08_FAQ与引导'];
+
+// render phone body
+document.getElementById('ptitle').textContent = TITLES[0][0];
+document.getElementById('pbody').textContent = BODY;
+document.getElementById('bodyText').textContent = BODY;
+document.getElementById('ptags').innerHTML = TAGS.map(t => `<span>${t}</span>`).join('');
+
+// thumbs + dots
+const thumbs = document.getElementById('thumbs');
+const dots = document.getElementById('dots');
+IMGS.forEach((n, i) => {
+  const im = document.createElement('img');
+  im.src = `xhs_images/${n}.png`;
+  im.className = i === 0 ? 'on' : '';
+  im.onclick = () => setImg(i);
+  thumbs.appendChild(im);
+  const d = document.createElement('i');
+  if (i === 0) d.className = 'on';
+  dots.appendChild(d);
+});
+function setImg(i) {
+  document.getElementById('mainimg').src = `xhs_images/${IMGS[i]}.png`;
+  document.getElementById('curno').textContent = i + 1;
+  [...thumbs.children].forEach((el, k) => el.className = k === i ? 'on' : '');
+  [...dots.children].forEach((el, k) => el.className = k === i ? 'on' : '');
+}
+
+// title list
+const tl = document.getElementById('titlelist');
+TITLES.forEach(([t, rec]) => {
+  const li = document.createElement('li');
+  if (rec) li.className = 'rec';
+  li.innerHTML = `<b>${t}</b><span class="len">${t.length} 字${rec ? ' · 主推' : ''}</span>`;
+  tl.appendChild(li);
+});
+
+// tags
+document.getElementById('tagwrap').innerHTML = TAGS.map(t => `<span>${t}</span>`).join('');
+document.getElementById('tagText').textContent = TAGS.join(' ');
+
+// copy buttons
+document.querySelectorAll('button.copy').forEach(btn => {
+  btn.onclick = async () => {
+    const el = document.getElementById(btn.dataset.target);
+    const text = el.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = '已复制 ✓'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+  };
+});
+</script>
+</body>
+</html>
